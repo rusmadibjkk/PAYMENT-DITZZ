@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT DITZ - NEON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --bg-dark: #080808;
+            --panel-gray: rgba(30, 30, 30, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                              url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Hamburger */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+        }
+
+        .btn-hubungi {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* Card */
+        .card {
+            background: var(--panel-gray);
+            width: 90%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-blue);
+            margin-bottom: 15px;
+            background: #000;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: var(--neon-blue);
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(0,242,255,0.3);
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-btn:hover {
+            background: rgba(0,242,255,0.2);
+            border-color: var(--neon-blue);
+            transform: scale(1.02);
+        }
+
+        .qris-btn {
+            background: var(--neon-blue);
+            color: black;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            opacity: 0.5;
+        }
+
+        /* Popup Image QRIS */
+        .qris-img { width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <button class="btn-hubungi" onclick="contact()">HUBUNGI <i class="fas fa-bars"></i></button>
+    </div>
+
+    <div class="card">
+        <img src="https://ui-avatars.com/api/?name=DITZZ&background=000&color=00f2ff&size=128" class="profile-img">
+        
+        <h1>PAYMENT DITZ</h1>
+
+        <div class="btn-container">
+            <div class="payment-btn qris-btn" onclick="showQRIS()">
+                <span><i class="fa-solid fa-qrcode"></i> LIHAT QRIS</span>
+                <i class="fa-solid fa-expand"></i>
+            </div>
+
+            <div class="payment-btn" onclick="copy('082148266793', 'GOPAY')">
+                <span><i class="fa-solid fa-wallet"></i> GOPAY</span>
+                <i class="fa-solid fa-copy"></i>
+            </div>
+
+            <div class="payment-btn" onclick="copy('082148266793', 'DANA')">
+                <span><i class="fa-solid fa-mobile-screen"></i> DANA</span>
+                <i class="fa-solid fa-copy"></i>
+            </div>
+        </div>
+
+        <div class="footer">BY ALXARUI</div>
+    </div>
+
+    <script>
+        function copy(num, method) {
+            navigator.clipboard.writeText(num).then(() => {
+                Swal.fire({
+                    title: 'BERHASIL SALIN',
+                    text: method + ': ' + num,
+                    icon: 'success',
+                    background: '#111',
+                    color: '#fff',
+                    confirmButtonColor: '#00f2ff',
+                    timer: 1500
+                });
+            });
+        }
+
+        function showQRIS() {
+            Swal.fire({
+                title: 'SCAN QRIS',
+                // GANTI LINK DI BAWAH INI DENGAN LINK FOTO QRIS KAMU
+                imageUrl: 'https://files.catbox.moe/81oa53.jpg', 
+                imageWidth: 300,
+                imageAlt: 'QRIS PAYMENT',
+                background: '#111',
+                color: '#fff',
+                confirmButtonText: 'Tutup'
+            });
+        }
+
+        function contact() {
+            window.location.href = "https://wa.me/6285880638247";
+        }
+    </script>
+</body>
+</html>
